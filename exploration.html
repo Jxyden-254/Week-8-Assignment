@@ -1,0 +1,421 @@
+exploration.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Explorer - Explorations</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap');
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: #0f0f1e;
+            color: #e2e8f0;
+        }
+        .orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .explore-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+        }
+        .explore-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.3), 0 10px 10px -5px rgba(99, 102, 241, 0.2);
+        }
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 backdrop-blur-md bg-black/30 border-b border-indigo-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i data-feather="globe" class="text-blue-400 mr-2"></i>
+                        <span class="orbitron text-xl font-bold text-white">COSMIC<span class="text-blue-400">EXPLORER</span></span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="text-gray-300 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="about.html" class="text-gray-300 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="explorations.html" class="bg-blue-600 text-white px-3 py-2 rounded-md text-sm font-medium">Explorations</a>
+                        <a href="gallery.html" class="text-gray-300 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Gallery</a>
+                        <a href="contact.html" class="text-gray-300 hover:bg-blue-600 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i data-feather="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="text-gray-300 hover:bg-blue-600 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="about.html" class="text-gray-300 hover:bg-blue-600 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="explorations.html" class="bg-blue-600 text-white block px-3 py-2 rounded-md text-base font-medium">Explorations</a>
+                <a href="gallery.html" class="text-gray-300 hover:bg-blue-600 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Gallery</a>
+                <a href="contact.html" class="text-gray-300 hover:bg-blue-600 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="orbitron text-4xl md:text-5xl font-extrabold tracking-tight">
+                    <span class="block text-white">CURRENT</span>
+                    <span class="block text-blue-400 mt-2">EXPLORATIONS</span>
+                </h1>
+                <p class="mt-6 max-w-3xl mx-auto text-xl text-gray-300">
+                    Follow our ongoing missions and research projects as we venture deeper into the cosmos.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Missions -->
+    <section class="py-16 bg-gradient-to-b from-transparent to-indigo-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="orbitron text-3xl font-extrabold text-white sm:text-4xl">
+                    Active Missions
+                </h2>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-300">
+                    Real-time updates from our current space exploration initiatives
+                </p>
+            </div>
+
+            <div class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Mission 1 -->
+                <div class="explore-card rounded-xl p-6 border border-indigo-900/50">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white">
+                                <i data-feather="radio"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="orbitron text-lg font-medium text-white">Deep Space Probe X-47</h3>
+                            <p class="text-blue-400 text-sm">Launched: Jan 2023</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-gray-300">
+                            Currently traveling toward the Andromeda Galaxy to study its outer rim composition and stellar formation rates.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex justify-between text-sm text-gray-400">
+                                <span>Mission Progress</span>
+                                <span>68%</span>
+                            </div>
+                            <div class="mt-1 progress-bar bg-gray-700">
+                                <div class="progress-fill bg-blue-500" style="width: 68%"></div>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between text-sm text-gray-400">
+                            <span>Distance Traveled</span>
+                            <span>12.4 AU</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission 2 -->
+                <div class="explore-card rounded-xl p-6 border border-indigo-900/50">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-purple-500 text-white">
+                                <i data-feather="eye"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="orbitron text-lg font-medium text-white">Exoplanet Surveyor</h3>
+                            <p class="text-purple-400 text-sm">Launched: Mar 2022</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-gray-300">
+                            Surveying the Kepler-442 system for potentially habitable planets using advanced atmospheric analysis.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex justify-between text-sm text-gray-400">
+                                <span>Mission Progress</span>
+                                <span>42%</span>
+                            </div>
+                            <div class="mt-1 progress-bar bg-gray-700">
+                                <div class="progress-fill bg-purple-500" style="width: 42%"></div>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between text-sm text-gray-400">
+                            <span>Planets Analyzed</span>
+                            <span>8 of 19</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission 3 -->
+                <div class="explore-card rounded-xl p-6 border border-indigo-900/50">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                                <i data-feather="aperture"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="orbitron text-lg font-medium text-white">Black Hole Observatory</h3>
+                            <p class="text-indigo-400 text-sm">Launched: Nov 2021</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-gray-300">
+                            Monitoring Sagittarius A* for gravitational wave signatures and accretion disk variations.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex justify-between text-sm text-gray-400">
+                                <span>Mission Progress</span>
+                                <span>91%</span>
+                            </div>
+                            <div class="mt-1 progress-bar bg-gray-700">
+                                <div class="progress-fill bg-indigo-500" style="width: 91%"></div>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-between text-sm text-gray-400">
+                            <span>Data Collected</span>
+                            <span>2.4 PB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Categories -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="orbitron text-3xl font-extrabold text-white sm:text-4xl">
+                    Research Focus Areas
+                </h2>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-300">
+                    Specialized fields driving our cosmic exploration efforts
+                </p>
+            </div>
+
+            <div class="mt-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Category 1 -->
+                    <div class="explore-card rounded-xl p-6 border border-indigo-900/50">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white">
+                                    <i data-feather="star"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="orbitron text-lg font-medium text-white">Stellar Evolution</h3>
+                                <p class="mt-2 text-gray-300">
+                                    Investigating how stars form, evolve, and eventually die, including supernovae and neutron star formation.
+                                </p>
+                                <div class="mt-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-900/30 text-blue-300">
+                                        24 Active Projects
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div class="explore-card rounded-xl p-6 border border-indigo-900/50">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-purple-500 text-white">
+                                    <i data-feather="globe"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="orbitron text-lg font-medium text-white">Galactic Dynamics</h3>
+                                <p class="mt-2 text-gray-300">
+                                    Studying the motion and interaction of galaxies, including dark matter distribution and galactic collisions.
+                                </p>
+                                <div class="mt-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-900/30 text-purple-300">
+                                        18 Active Projects
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div class="explore-card rounded-xl p-6 border border-indigo-900/50">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                                    <i data-feather="compass"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="orbitron text-lg font-medium text-white">Cosmology</h3>
+                                <p class="mt-2 text-gray-300">
+                                    Exploring the origin, evolution, and ultimate fate of the universe through observations of cosmic microwave background radiation.
+                                </p>
+                                <div class="mt-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-indigo-900/30 text-indigo-300">
+                                        15 Active Projects
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 4 -->
+                    <div class="explore-card rounded-xl p-6 border border-indigo-900/50">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-pink-500 text-white">
+                                    <i data-feather="heart"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="orbitron text-lg font-medium text-white">Astrobiology</h3>
+                                <p class="mt-2 text-gray-300">
+                                    Searching for signs of extraterrestrial life and studying conditions necessary for life to emerge and thrive.
+                                </p>
+                                <div class="mt-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-pink-900/30 text-pink-300">
+                                        12 Active Projects
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Visualization -->
+    <section class="py-16 bg-gradient-to-b from-indigo-900/10 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="orbitron text-3xl font-extrabold text-white sm:text-4xl">
+                    Exploration Statistics
+                </h2>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-300 lg:mx-auto">
+                    Quantifying our cosmic reach and scientific contributions
+                </p>
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-indigo-900/50 text-center">
+                    <div class="orbitron text-5xl font-bold text-blue-400">84,729</div>
+                    <div class="mt-2 text-xl text-gray-300">Celestial Objects Catalogued</div>
+                    <div class="mt-4 w-full bg-gray-700 rounded-full h-2.5">
+                        <div class="bg-blue-500 h-2.5 rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-indigo-900/50 text-center">
+                    <div class="orbitron text-5xl font-bold text-purple-400">12.8</div>
+                    <div class="mt-2 text-xl text-gray-300">Light Years Explored</div>
+                    <div class="mt-4 w-full bg-gray-700 rounded-full h-2.5">
+                        <div class="bg-purple-500 h-2.5 rounded-full" style="width: 68%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-indigo-900/50 text-center">
+                    <div class="orbitron text-5xl font-bold text-indigo-400">342</div>
+                    <div class="mt-2 text-xl text-gray-300">Scientific Papers Published</div>
+                    <div class="mt-4 w-full bg-gray-700 rounded-full h-2.5">
+                        <div class="bg-indigo-500 h-2.5 rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-indigo-900/50">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center">
+                        <i data-feather="globe" class="text-blue-400 mr-2"></i>
+                        <span class="orbitron text-xl font-bold text-white">COSMIC<span class="text-blue-400">EXPLORER</span></span>
+                    </div>
+                    <p class="mt-4 text-base text-gray-300 max-w-md">
+                        Unlocking the mysteries of the universe through cutting-edge exploration and research.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="orbitron text-sm font-semibold text-gray-200 tracking-wider uppercase">Navigation</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="index.html" class="text-base text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="text-base text-gray-300 hover:text-white">About</a></li>
+                        <li><a href="explorations.html" class="text-base text-gray-300 hover:text-white">Explorations</a></li>
+                        <li><a href="gallery.html" class="text-base text-gray-300 hover:text-white">Gallery</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="orbitron text-sm font-semibold text-gray-200 tracking-wider uppercase">Connect</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Twitter</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Instagram</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">YouTube</a></li>
+                        <li><a href="contact.html" class="text-base text-gray-300 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-base text-gray-400">&copy; 2023 Cosmic Explorer. All rights reserved.</p>
+                <div class="mt-4 md:mt-0 flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-gray-300">
+                        <span class="sr-only">Privacy Policy</span>
+                        Privacy
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gray-300">
+                        <span class="sr-only">Terms</span>
+                        Terms
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            const expanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
+            mobileMenuButton.setAttribute('aria-expanded', !expanded);
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Initialize Feather Icons
+        feather.replace();
+    </script>
+</body>
+</html>
